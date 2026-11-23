@@ -53,8 +53,14 @@ function PageComponent() {
         setLoading(false)
         return
       }
-      const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_")
-      const fileName = `${Date.now()}-${safeName}`
+      const ext = (file.name.split(".").pop() || "jpg").toLowerCase()
+      const allowed = ["jpg", "jpeg", "png", "webp", "gif", "heic"]
+      if (!allowed.includes(ext)) {
+        alert("Please upload a JPG, PNG, WEBP, GIF or HEIC image ❌")
+        setLoading(false)
+        return
+      }
+      const fileName = `bookings/${Date.now()}-${crypto.randomUUID()}.${ext}`
       const { error: uploadError } = await supabase.storage
         .from("booking-images")
         .upload(fileName, file, { contentType: file.type })

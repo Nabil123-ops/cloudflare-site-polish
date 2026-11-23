@@ -15,6 +15,13 @@
       "when": 1795451946810,
       "tag": "0001_quotes_and_admin_email",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1795452184387,
+      "tag": "0002_tighten_public_submissions",
+      "breakpoints": true
     }
   ]
 }
