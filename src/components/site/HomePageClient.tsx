@@ -1,4 +1,5 @@
 
+import Reviews from "@/components/site/reviews"
 import Navigation from "@/components/site/navigation"
 import FloatingWhatsApp from "@/components/site/floating-whatsapp"
 import { Button } from "@/components/ui/button"
@@ -180,6 +181,8 @@ export default function HomePageClient() {
           </div>
         </div>
       </section>
+
+      <Reviews />
 
       {/* Testimonial */}
       <section className="py-20 bg-white">

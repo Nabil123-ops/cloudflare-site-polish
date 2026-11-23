@@ -6,6 +6,7 @@ export const Route = createFileRoute("/contact")({
   ] }),
   component: PageComponent,
 })
+import { supabase } from "@/integrations/supabase/client"
 import Navigation from "@/components/site/navigation"
 import FloatingWhatsApp from "@/components/site/floating-whatsapp"
 import { Button } from "@/components/ui/button"
@@ -19,13 +20,24 @@ import { Link } from "@tanstack/react-router"
 
 const fadeInUp = { hidden: { opacity: 0, y: 50 }, visible: { opacity: 1, y: 0 } }
 
-function sendQuote(e: React.FormEvent<HTMLFormElement>) {
+async function sendQuote(e: React.FormEvent<HTMLFormElement>) {
   e.preventDefault()
-  const f = new FormData(e.currentTarget)
+  const formEl = e.currentTarget
+  const f = new FormData(formEl)
   const get = (k: string) => String(f.get(k) ?? "").trim()
-  const text = `Hello Nada Clear Pro, I would like a quote.\nName: ${get("name")}\nPhone: ${get("phone")}\nEmail: ${get("email")}\nService: ${get("service")}\nMessage: ${get("message")}`
-  window.open(`https://wa.me/96176633225?text=${encodeURIComponent(text)}`, "_blank", "noopener")
-  e.currentTarget.reset()
+  const { error } = await supabase.from("quotes").insert({
+    name: get("name"),
+    phone: get("phone"),
+    email: get("email") || null,
+    service: get("service") || null,
+    message: get("message"),
+  })
+  if (error) {
+    alert("Could not send your request, please try WhatsApp ❌")
+    return
+  }
+  alert("✅ Thank you! Your quote request was sent. We'll contact you soon.")
+  formEl.reset()
 }
 
 function PageComponent() {

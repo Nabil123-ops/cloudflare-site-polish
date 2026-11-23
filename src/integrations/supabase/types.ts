@@ -56,6 +56,36 @@ export type Database = {
         }
         Relationships: []
       }
+      quotes: {
+        Row: {
+          created_at: string
+          email: string | null
+          id: number
+          message: string
+          name: string
+          phone: string
+          service: string | null
+        }
+        Insert: {
+          created_at?: string
+          email?: string | null
+          id?: never
+          message: string
+          name: string
+          phone: string
+          service?: string | null
+        }
+        Update: {
+          created_at?: string
+          email?: string | null
+          id?: never
+          message?: string
+          name?: string
+          phone?: string
+          service?: string | null
+        }
+        Relationships: []
+      }
       reviews: {
         Row: {
           comment: string

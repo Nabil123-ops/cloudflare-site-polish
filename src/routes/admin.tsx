@@ -33,7 +33,13 @@ type Booking = {
   created_at: string
 }
 
+type Quote = { id: number; name: string; phone: string; email: string | null; service: string | null; message: string; created_at: string }
+type Review = { id: number; name: string; comment: string; stars: number; created_at: string }
+
 function AdminPage() {
+  const [tab, setTab] = useState<"bookings" | "quotes" | "reviews">("bookings")
+  const [quotes, setQuotes] = useState<Quote[]>([])
+  const [reviews, setReviews] = useState<Review[]>([])
   const [bookings, setBookings] = useState<Booking[]>([])
   const [images, setImages] = useState<Record<number, string>>({})
   const [loading, setLoading] = useState(true)
@@ -60,11 +66,14 @@ function AdminPage() {
   useEffect(() => {
     if (!isAdmin) return
     void fetchBookings()
+    void fetchExtras()
     const channel = supabase
       .channel(`bookings-${Math.random().toString(36).slice(2)}`)
       .on("postgres_changes", { event: "*", schema: "public", table: "bookings" }, () => {
         void fetchBookings()
       })
+      .on("postgres_changes", { event: "*", schema: "public", table: "quotes" }, () => void fetchExtras())
+      .on("postgres_changes", { event: "*", schema: "public", table: "reviews" }, () => void fetchExtras())
       .subscribe()
     return () => {
       void supabase.removeChannel(channel)
@@ -121,6 +130,27 @@ function AdminPage() {
       }),
     )
     setImages(Object.fromEntries(entries))
+  }
+
+  async function fetchExtras() {
+    const [q, r] = await Promise.all([
+      supabase.from("quotes").select("*").order("created_at", { ascending: false }),
+      supabase.from("reviews").select("*").order("created_at", { ascending: false }),
+    ])
+    setQuotes((q.data ?? []) as Quote[])
+    setReviews((r.data ?? []) as Review[])
+  }
+
+  async function deleteQuote(id: number) {
+    if (!window.confirm("Delete this quote request?")) return
+    const { error } = await supabase.from("quotes").delete().eq("id", id)
+    if (!error) setQuotes((prev) => prev.filter((x) => x.id !== id))
+  }
+
+  async function deleteReview(id: number) {
+    if (!window.confirm("Delete this review?")) return
+    const { error } = await supabase.from("reviews").delete().eq("id", id)
+    if (!error) setReviews((prev) => prev.filter((x) => x.id !== id))
   }
 
   async function updateStatus(id: number, status: string) {
@@ -236,6 +266,29 @@ function AdminPage() {
           </div>
         </div>
 
+        <div className="grid grid-cols-2 gap-4 mb-8">
+          <div className="bg-gradient-to-tr from-sky-50 to-sky-100 p-5 rounded-xl shadow">
+            <p className="text-sm text-gray-500">Quote Requests</p>
+            <p className="text-2xl font-bold">{quotes.length}</p>
+          </div>
+          <div className="bg-gradient-to-tr from-amber-50 to-amber-100 p-5 rounded-xl shadow">
+            <p className="text-sm text-gray-500">Reviews</p>
+            <p className="text-2xl font-bold">{reviews.length}</p>
+          </div>
+        </div>
+
+        <div className="flex gap-2 mb-6 flex-wrap">
+          {(["bookings", "quotes", "reviews"] as const).map((k) => (
+            <button
+              key={k}
+              onClick={() => setTab(k)}
+              className={`px-5 py-2 rounded-full text-sm font-semibold capitalize transition ${tab === k ? "bg-blue-600 text-white shadow" : "bg-white text-gray-700 border hover:bg-blue-50"}`}
+            >
+              {k}
+            </button>
+          ))}
+        </div>
+
         <Input
           placeholder="Search by name, phone or email..."
           value={search}
@@ -243,7 +296,46 @@ function AdminPage() {
           className="mb-6 border-gray-300 focus:ring-2 focus:ring-blue-400 rounded-xl"
         />
 
-        {filteredBookings.length === 0 ? (
+        {tab === "quotes" && (
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {quotes.filter((x) => x.name.toLowerCase().includes(q) || x.phone.includes(q) || (x.email ?? "").toLowerCase().includes(q)).map((x) => (
+              <div key={x.id} className="bg-white/90 p-6 rounded-3xl shadow-xl border border-gray-200">
+                <p className="font-bold text-lg text-gray-800">{x.name}</p>
+                {x.email && <a href={`mailto:${x.email}`} className="text-sm text-blue-600 break-all hover:underline">✉️ {x.email}</a>}
+                <p className="text-sm mt-1">📞 <a href={`tel:${x.phone}`} className="hover:underline">{x.phone}</a></p>
+                {x.service && <p className="text-sm mt-2">🧽 {x.service}</p>}
+                <p className="mt-3 text-sm text-gray-600 whitespace-pre-line">💬 {x.message}</p>
+                <div className="flex gap-2 mt-4">
+                  <Button asChild size="sm" className="bg-green-600 hover:bg-green-700 text-white">
+                    <a href={`https://wa.me/${x.phone.replace(/[^0-9]/g, "")}`} target="_blank" rel="noreferrer">WhatsApp</a>
+                  </Button>
+                  <Button size="sm" variant="destructive" onClick={() => deleteQuote(x.id)}>Delete</Button>
+                </div>
+                <p className="text-xs text-gray-400 mt-4">Received: {new Date(x.created_at).toLocaleString()}</p>
+              </div>
+            ))}
+            {quotes.length === 0 && <p className="text-center text-gray-500 py-12 col-span-full">No quote requests yet.</p>}
+          </div>
+        )}
+
+        {tab === "reviews" && (
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {reviews.filter((x) => x.name.toLowerCase().includes(q)).map((x) => (
+              <div key={x.id} className="bg-white/90 p-6 rounded-3xl shadow-xl border border-gray-200">
+                <p className="text-yellow-500 text-lg">{"★".repeat(x.stars)}<span className="text-gray-300">{"★".repeat(5 - x.stars)}</span></p>
+                <p className="mt-2 text-gray-700">"{x.comment}"</p>
+                <p className="mt-3 font-semibold">— {x.name}</p>
+                <div className="flex justify-between items-center mt-4">
+                  <p className="text-xs text-gray-400">{new Date(x.created_at).toLocaleString()}</p>
+                  <Button size="sm" variant="destructive" onClick={() => deleteReview(x.id)}>Delete</Button>
+                </div>
+              </div>
+            ))}
+            {reviews.length === 0 && <p className="text-center text-gray-500 py-12 col-span-full">No reviews yet.</p>}
+          </div>
+        )}
+
+        {tab !== "bookings" ? null : filteredBookings.length === 0 ? (
           <p className="text-center text-gray-500 py-12">No bookings yet.</p>
         ) : (
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
