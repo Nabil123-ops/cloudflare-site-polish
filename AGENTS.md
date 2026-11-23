@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- Site pages live as route files in src/routes; shared site UI in src/components/site — ported from the original Next.js project, keep the original look.
+- Admin access is checked via `has_role` RPC + `user_roles`; never hardcode credentials in the client.
+- Booking photos go to a private storage bucket; admin views them via signed URLs.
