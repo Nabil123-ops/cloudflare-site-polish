@@ -232,7 +232,7 @@
   font-size: clamp(46px, 5vw, 76px);
 }
 .site h1 span,
-.brand b {
+.brand-name {
   color: var(--blue);
 }
 .site h2 {
@@ -378,11 +378,18 @@
   font-weight: 720;
   letter-spacing: -0.055em;
 }
-.brand img {
+.brand::before {
+  content: "";
   width: 1.65em;
+  height: 1.65em;
+  background: url("/mark.svg") center / contain no-repeat;
 }
-.brand b {
-  font-weight: inherit;
+.nav-row > a {
+  display: flex;
+}
+.footer-title,
+.slide-index {
+  font-weight: 700;
 }
 .mast nav {
   gap: clamp(18px, 2.15vw, 36px);
@@ -572,7 +579,7 @@
   border-radius: 4px;
   overflow: hidden;
 }
-.progress span {
+.progress i span {
   display: block;
   height: 100%;
   background: var(--blue);
