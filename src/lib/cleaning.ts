@@ -1,5 +1,7 @@
+import { siteOrigin } from "./site-url";
+
 export const business = {
-  url: "https://www.nadaclear.pro",
+  url: siteOrigin,
   phone: "+96176633225",
   displayPhone: "+961 76 633 225",
   area: "Ein el Ramaneh, Beirut",
@@ -18,6 +20,8 @@ export const services = [
     alt: "Bright living room with a freshly cleaned sofa and table",
     description:
       "From kitchen worktops to bathroom tiles, plan a thorough clean of your apartment or house before a move or a fresh start.",
+    quoteTip:
+      "For a move, include the number of bedrooms and bathrooms. Tell us if the cupboards will be empty and whether you need the interiors cleaned before you unpack.",
     details: ["Kitchens & bathrooms", "Floors & surfaces", "Move-in & move-out cleaning"],
   },
   {
@@ -27,6 +31,8 @@ export const services = [
     alt: "Close-up of clean woven sofa cushions",
     description:
       "We check the upholstery first, then treat marks and lift dirt from seats, armrests and seams using a method suited to the material.",
+    quoteTip:
+      "Count each seat, including the long section of a corner sofa. Mention any loose cushions or matching chairs you want included in the estimate.",
     details: ["Sofas & armchairs", "Fabric & leather care", "Odor treatment"],
   },
   {
@@ -36,6 +42,8 @@ export const services = [
     alt: "Clean windows overlooking trees",
     description:
       "Clear away dust, fingerprints and water marks on windows and glass doors. Include the frames and tracks for a complete finish.",
+    quoteTip:
+      "For a balcony in Beirut, tell us how many panels open and which are fixed. A photo from inside helps us assess which surfaces we can reach.",
     details: ["Window panes", "Frames & tracks", "Sliding glass doors"],
   },
   {

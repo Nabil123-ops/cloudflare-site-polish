@@ -1,4 +1,5 @@
 import "./lib/error-capture";
+import { pageRedirect } from "./lib/site-url";
 
 import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
@@ -50,15 +51,8 @@ function isH3SwallowedErrorBody(body: string): boolean {
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     try {
-      // The prior sitemap advertised this URL without a matching page.
-      const url = new URL(request.url);
-      if (
-        (request.method === "GET" || request.method === "HEAD") &&
-        ["/cleaning-company-beirut", "/cleaning-company-beirut/"].includes(url.pathname)
-      ) {
-        url.pathname = "/";
-        return Response.redirect(url, 301);
-      }
+      const redirect = pageRedirect(request);
+      if (redirect) return redirect;
 
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);

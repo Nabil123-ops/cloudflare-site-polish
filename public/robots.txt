@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.nadaclear.pro/sitemap.xml
+Sitemap: https://nadaclear.pro/sitemap.xml

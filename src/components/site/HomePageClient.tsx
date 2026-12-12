@@ -18,9 +18,9 @@ const slides = [
   {
     image: "countertop",
     alt: "Blue gloved hand wiping a marble kitchen worktop",
-    first: "Spotless spaces.",
-    second: "Peace of mind.",
-    text: "Professional home, office and furniture cleaning in Beirut. We take care of the details so you can enjoy your space.",
+    first: "Professional",
+    second: "cleaning in Beirut",
+    text: "From a single sofa to a whole apartment or office, tell us what needs cleaning and get a free estimate.",
   },
   {
     image: "cleaning-service-hero",
@@ -64,8 +64,7 @@ function Hero() {
             </div>
             <div aria-live="polite" aria-atomic="true">
               <h1>
-                {slide.first}
-                <br />
+                {slide.first} <br />
                 <span>{slide.second}</span>
               </h1>
               <p>{slide.text}</p>
@@ -88,7 +87,7 @@ function Hero() {
               <ArrowLeft />
             </button>
             <div className="progress" aria-hidden="true">
-              <b>0{index + 1}</b>
+              <span className="slide-index">0{index + 1}</span>
               <i>
                 <span style={{ width: ((index + 1) / slides.length) * 100 + "%" }} />
               </i>
@@ -143,8 +142,15 @@ export default function HomePageClient() {
           <span className="kicker">About Nada Clear Pro</span>
           <h2>A cleaning company rooted in Beirut</h2>
           <p>
-            We started in Ein el Ramaneh in 2024. Today we help families and businesses across
-            Beirut care for their spaces, from a single stained armchair to a full office.
+            Nada Clear Pro started in Ein el Ramaneh in 2024. We provide professional cleaning in
+            Beirut for families, tenants and local businesses. Some customers call before handing
+            back the keys to an apartment. Others need help with a favorite armchair or a shopfront
+            that picks up dust from the street.
+          </p>
+          <p>
+            If you have a deadline, start with that. Tell us when the movers arrive, when guests are
+            due or when your office opens. We can then discuss which tasks to prioritize and how
+            much time to leave for drying.
           </p>
           <div className="actions">
             <Link className="text-link" to="/about">
@@ -154,6 +160,57 @@ export default function HomePageClient() {
               Customer reviews <ArrowRight />
             </Link>
           </div>
+        </div>
+      </section>
+      <section className="wash">
+        <div className="wrap section">
+          <span className="kicker">Planning your visit</span>
+          <h2>What to include in your quote request</h2>
+          <div className="steps">
+            <div>
+              <span>01</span>
+              <h3>Office cleaning</h3>
+              <p>
+                An office with ten desks and a busy reception area needs a different plan from a
+                quiet meeting room. Include the number of workstations, shared kitchens and
+                bathrooms. Let us know if you need a single visit or regular cleaning.
+              </p>
+              <p>
+                Mention any rooms with restricted access. If staff will be working on site, tell us
+                when meeting rooms are free so we can plan around them.
+              </p>
+            </div>
+            <div>
+              <span>02</span>
+              <h3>Mattress cleaning</h3>
+              <p>
+                Give us the mattress size and tell us whether you want one side or both sides
+                cleaned. For a child’s bed, a guest room or several beds in one apartment, list each
+                size separately.
+              </p>
+              <p>
+                Tell us when you need the bed again. Drying time varies with the material, the
+                cleaning method and airflow in the room. We can discuss timing before you choose an
+                appointment.
+              </p>
+            </div>
+            <div>
+              <span>03</span>
+              <h3>Stain removal</h3>
+              <p>
+                Take one photo of the whole chair, rug or sofa and a second photo of the mark in
+                daylight. If you know what caused it, tell us how long it has been there and which
+                products you already tried.
+              </p>
+              <p>
+                A photo of the fabric care label also helps. We can explain which marks may be
+                difficult to lift before you decide whether to go ahead.
+              </p>
+            </div>
+          </div>
+          <Link className="text-link" to="/booking">
+            Choose a visit date <ArrowRight />
+          </Link>
         </div>
       </section>
       <Questions />

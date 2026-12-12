@@ -13,14 +13,21 @@ const pages = [
   ["/contact", "Contact"],
 ] as const;
 
-function Brand() {
+const footerPages = [
+  ["/services", "Cleaning options"],
+  ["/about", "Our company"],
+  ["/gallery", "Before and after"],
+  ["/reviews", "Leave a review"],
+  ["/contact", "Contact our team"],
+] as const;
+
+function Wordmark() {
   return (
-    <Link className="brand" to="/">
-      <img src="/mark.svg" alt="" width="40" height="40" />
+    <span className="brand">
       <span>
-        <b>Nada</b> Clear Pro
+        <span className="brand-name">Nada</span> Clear Pro
       </span>
-    </Link>
+    </span>
   );
 }
 export function Socials() {
@@ -52,7 +59,9 @@ export default function Navigation() {
       }}
     >
       <div className="wrap nav-row">
-        <Brand />
+        <Link to="/" aria-label="Nada Clear Pro home">
+          <Wordmark />
+        </Link>
         <div className="nav-actions">
           <a
             className="call"
@@ -105,20 +114,20 @@ export function Site({ children }: { children: ReactNode }) {
       <footer>
         <div className="wrap foot-grid">
           <div>
-            <Brand />
+            <Wordmark />
             <p>Professional cleaning for homes and offices in Beirut, Lebanon.</p>
             <Socials />
           </div>
           <nav aria-label="Footer">
-            <strong>Explore</strong>
-            {pages.slice(1).map(([to, name]) => (
+            <span className="footer-title">Explore</span>
+            {footerPages.map(([to, name]) => (
               <Link key={to} to={to}>
                 {name}
               </Link>
             ))}
           </nav>
           <div>
-            <strong>Get in touch</strong>
+            <span className="footer-title">Get in touch</span>
             <a href={"tel:" + business.phone}>{business.displayPhone}</a>
             <a href={business.whatsapp}>WhatsApp</a>
             <span>{business.area}</span>
