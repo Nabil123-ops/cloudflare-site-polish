@@ -75,28 +75,21 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
-    // Replace these placeholders with the app's name and description when first building the app.
-    // Each content route, / included, must still set its own head(). Never add og:image or
-    // twitter:image here: every page without its own would inherit the root's preview image.
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Nada Clear Pro | Cleaning Company in Beirut" },
-      { name: "description", content: "Premium professional cleaning services in Beirut, Lebanon." },
       { name: "author", content: "Nada Clear Pro" },
-      { property: "og:title", content: "Nada Clear Pro | Cleaning Company in Beirut" },
-      { property: "og:description", content: "Premium professional cleaning services in Beirut, Lebanon." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
+      { rel: "stylesheet", href: appCss },
+      { rel: "icon", type: "image/svg+xml", href: "/mark.svg" },
       {
-        rel: "stylesheet",
-        href: appCss,
+        rel: "preload",
+        href: "/inter-latin.woff2",
+        as: "font",
+        type: "font/woff2",
+        crossOrigin: "anonymous",
       },
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Geist:wght@300..900&family=Geist+Mono&display=swap" },
     ],
   }),
   shellComponent: RootShell,
